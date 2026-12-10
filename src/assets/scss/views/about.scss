@@ -1,0 +1,542 @@
+.aboutPage {
+  background: linear-gradient(
+      to bottom,
+      rgba(200, 217, 250, 0.5) 0%,
+      rgba(0, 117, 190, 0.25) 29%,
+      rgba(0, 117, 190, 0.5) 100%
+    ),
+    url("@/assets/images/about/light-blue-background.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center 75%;
+
+  .page {
+    width: 100vw;
+    position: relative;
+    max-width: 1920px;
+    margin: 0 auto;
+
+    &.areaA {
+      height: 100vh;
+      .titleBox {
+        position: absolute;
+        white-space: nowrap;
+        top: 65%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .title {
+          font-size: $f_clamp_100;
+          font-weight: 700;
+          line-height: 1;
+          margin-bottom: clamp(17.07px, 1.67vw, 32px);
+
+          @include rwd1024 {
+            @include f_h1(false);
+            margin-bottom: 16px;
+          }
+        }
+
+        .subtitle {
+          @include f_h1;
+
+          @include rwd1024 {
+            @include f_h5(false);
+          }
+        }
+
+        .img_box {
+          margin-top: clamp(45px, 4.6875vw, 90px);
+          width: clamp(34px, 3.541667vw, 68px);
+          cursor: pointer;
+
+          @include rwd1024 {
+            margin-top: 38px;
+            width: 35px;
+          }
+
+          img {
+            width: 100%;
+            animation: float 2s ease-in-out infinite;
+          }
+        }
+      }
+    }
+
+    &.areaB {
+      background: linear-gradient(
+        to bottom,
+        rgba(#01579b, 0.7) 0%,
+        rgba(#0378d5, 0.7) 47%,
+        rgba(#0490ff, 0.7) 100%
+      );
+      padding: 16.25vw 0 17.66vw 16.61vw;
+      display: flex;
+      border-radius: 50px;
+
+      @include maxWidth {
+        padding: 313px 0 339px 319px;
+      }
+
+      @include rwd1024 {
+        padding: 56px 40px 366px;
+        border-radius: 32px;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contentBox {
+        width: clamp(343.47px, 33.541667vw, 644px);
+        margin-right: clamp(122.67px, 11.979167vw, 230px);
+        min-width: 343.47px;
+
+        @include rwd1024 {
+          width: 100%;
+          margin-right: 0;
+          margin-bottom: 36px;
+          min-width: 0;
+        }
+      }
+
+      .carousel {
+        --img-width: clamp(202.05px, 19.731771vw, 378.85px);
+        display: flex;
+        position: relative;
+
+        @include rwd1024 {
+          --img-width: 168.66px;
+          transform: translate(
+            calc(var(--img-width) * -0.623918),
+            calc(var(--img-width) * 0.512076)
+          );
+          // rwd調整為直排，這邊的變形用於微調置中
+        }
+
+        .imgBox {
+          // 這邊的定位是根據圖片容器寬度(--img-width)計算的，
+          // 所以只要改這個變數，其他定位就會自動調整，
+          // 除非設計稿定位有修改，否則都只要改這個變數就好。
+          width: var(--img-width);
+          aspect-ratio: 378.85 / 539.95;
+          position: absolute;
+          border-radius: 14.16px;
+          overflow: hidden;
+          transition: all 0.5s;
+
+          top: clamp(-138px, -7.1875vw, -73.27px);
+          left: clamp(125.81px, 12.286458vw, 235.9px);
+          opacity: 0;
+          z-index: 1;
+
+          img {
+            width: 100%;
+            object-fit: cover;
+          }
+
+          &._3rd {
+            // top: clamp(-194px, -10.104167vw, -103.47px);
+            // left: clamp(-132px, -6.875vw, -70.4px);
+            top: calc(var(--img-width) * -0.512076);
+            left: calc(var(--img-width) * -0.348422);
+            opacity: 0.6;
+            z-index: 2;
+          }
+          &._2nd {
+            // top: clamp(9.07px, 0.885417vw, 17px);
+            top: calc(var(--img-width) * 0.044873);
+            left: 0;
+            opacity: 0.9;
+            z-index: 3;
+          }
+          &.focus {
+            // top: clamp(-128px, -6.666667vw, -68.27px);
+            // left: clamp(120.48px, 11.765625vw, 225.9px);
+            top: calc(var(--img-width) * -0.337864);
+            left: calc(var(--img-width) * 0.596278);
+            opacity: 1;
+            z-index: 4;
+          }
+        }
+      }
+    }
+
+    &.areaC {
+      padding: 16.3vw 16.25vw 17.66vw;
+      display: flex;
+      align-items: center;
+      gap: 0 clamp(12px, 1.25vw, 24px);
+
+      @include maxWidth {
+        padding: 313px 312px 339px;
+      }
+
+      @include rwd1024 {
+        padding: 72px 40px 100px;
+        flex-direction: column;
+        gap: 56px 0;
+      }
+
+      > * {
+        width: 50%;
+        @include rwd1024 {
+          width: auto;
+        }
+      }
+
+      .contentBox {
+        .titleBox {
+          @include rwd1024 {
+            margin-bottom: 32px;
+          }
+        }
+        .content br {
+          @include rwd1024 {
+            display: none;
+          }
+        }
+        .subContent {
+          @include rwd1024 {
+            margin-top: 16px;
+          }
+        }
+      }
+    }
+
+    &.areaD {
+      position: relative;
+      padding: 5.05vw 1.25vw 34.17vw;
+      background-color: #fff;
+
+      @include maxWidth {
+        padding: 97px 24px 656px;
+      }
+
+      @include rwd1024 {
+        padding: 48px 40px 55px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      * {
+        color: #263238;
+      }
+
+      .titleBox {
+        text-align: center;
+
+        @include rwd1024 {
+          text-align: left;
+        }
+        .title {
+          @include f_h1;
+          color: #0277bd;
+          margin-bottom: clamp(12px, 1.25vw, 24px);
+
+          @include rwd1024 {
+            @include f_h4(false);
+            margin-bottom: 16px;
+          }
+        }
+        .subtitle {
+          @include f_h5;
+
+          @include rwd1024 {
+            @include f_subtitle(false);
+            br {
+              display: none;
+            }
+          }
+        }
+      }
+
+      .textBox {
+        display: flex;
+        align-items: center;
+        gap: 0 24px;
+
+        > img {
+          display: none;
+          width: 121px;
+          transform: scale(1.1);
+
+          @include rwd1024 {
+            display: block;
+          }
+        }
+        .text {
+          min-width: 130px;
+          p {
+            @include f_h3;
+            color: #0277bd;
+
+            @include rwd1024 {
+              @include f_title(false);
+            }
+          }
+          ul {
+            margin-top: 8px;
+            li {
+              @include f_body;
+              list-style-type: disc;
+              list-style-position: inside;
+
+              @include rwd1024 {
+                @include f_tiny(false);
+              }
+
+              &:not(:last-of-type) {
+                margin-bottom: 4px;
+              }
+            }
+          }
+        }
+
+        &.left {
+          position: absolute;
+          left: clamp(160px, 15.625vw, 300px);
+          top: clamp(216px, 21.09375vw, 405px);
+
+          @include rwd1024 {
+            position: static;
+            margin-top: -20px;
+          }
+        }
+        &.right {
+          position: absolute;
+          left: clamp(747.73px, 73.020833vw, 1402px);
+          top: clamp(216px, 21.09375vw, 405px);
+
+          @include rwd1024 {
+            position: static;
+            margin-top: 32px;
+          }
+        }
+      }
+
+      .bg {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: clamp(70px, 7.291667vw, 140px);
+        width: clamp(405.33px, 39.583333vw, 760px);
+
+        @include rwd1024 {
+          position: static;
+          margin-top: -63px;
+          width: 320px;
+          aspect-ratio: 320 / 396;
+          transform: none;
+        }
+
+        img {
+          width: 100%;
+        }
+      }
+    }
+
+    &.areaE {
+      padding: 9.58vw 7.92vw;
+
+      @include maxWidth {
+        padding: 184px 152px;
+      }
+
+      @include rwd1024 {
+        padding: 60px 16px;
+      }
+
+      .wrap {
+        width: 100%;
+        height: 100%;
+        padding: clamp(55.47px, 5.416667vw, 104px)
+          clamp(85.33px, 8.333333vw, 160px);
+        border-radius: 32px;
+        background: linear-gradient(
+          to top,
+          rgba(#01579b, 0.7) 0%,
+          rgba(#0378d5, 0.7) 47%,
+          rgba(#0490ff, 0.7) 100%
+        );
+
+        @include rwd1024 {
+          padding: 32px 24px 48px;
+        }
+
+        .titleBox {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          margin-bottom: clamp(14.4px, 1.41vw, 27px);
+
+          @include rwd1024 {
+            align-items: flex-start;
+            margin-bottom: 36px;
+          }
+
+          .title {
+            @include f_h1;
+            position: relative;
+            margin-bottom: clamp(11.73px, 1.15vw, 22px);
+            @include rwd1024 {
+              @include f_h3(false);
+              width: 100%;
+            }
+
+            &::after {
+              content: "";
+              display: block;
+              height: clamp(2.67px, 0.260417vw, 5px);
+              width: 100%;
+              background: linear-gradient(
+                to left,
+                rgba(#fff, 0) 0%,
+                rgba(#fff, 0.75) 41%,
+                rgba(#fff, 1) 100%
+              );
+              border-radius: 50px;
+              margin-top: clamp(8.53px, 0.83vw, 16px);
+            }
+          }
+          .subtitle {
+            @include f_h5;
+
+            @include rwd1024 {
+              @include f_h5(false);
+            }
+          }
+        }
+        .contentBox {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: clamp(13.33px, 1.302083vw, 25px);
+
+          @include rwd1024 {
+            flex-direction: column;
+            gap: 36px 0;
+          }
+
+          .videoBox {
+            width: 50%;
+            overflow: hidden;
+            aspect-ratio: 635 / 353;
+
+            @include rwd1024 {
+              width: 100%;
+            }
+
+            video {
+              width: 100%;
+              object-fit: cover;
+              object-position: center;
+              transform: scale(1.3);
+              // object-view-box: inset(10%);
+            }
+          }
+
+          .textBox {
+            width: 50%;
+
+            @include rwd1024 {
+              width: 100%;
+              .content {
+                @include f_h5(false);
+                br {
+                  display: none;
+                }
+              }
+
+              .subContent {
+                @include f_subtitle(false);
+                margin-top: 16px;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.areaF {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 0 clamp(81.07px, 7.92vw, 152px);
+
+      @include rwd1024 {
+        padding: 0 40px;
+      }
+
+      .contentBox {
+        .titleBox {
+          justify-content: center;
+          margin-bottom: clamp(24px, 2.5vw, 48px);
+
+          @include rwd1024 {
+            margin-bottom: 16px;
+            justify-content: flex-start;
+          }
+        }
+        .content {
+          text-align: center;
+
+          @include rwd1024 {
+            text-align: left;
+
+            br {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+
+    // 共用
+    .contentBox {
+      .titleBox {
+        display: flex;
+        align-items: center;
+        margin-bottom: clamp(46.93px, 4.58vw, 88px);
+
+        @include rwd1024 {
+          margin-bottom: 24px;
+        }
+
+        .symbol_sq_loading {
+          margin-right: clamp(10px, 1.041667vw, 20px);
+          --size-square: clamp(7.5px, 0.78125vw, 15px);
+
+          @include rwd1024 {
+            margin-right: 8px;
+          }
+        }
+
+        .title {
+          @include f_h1;
+
+          @include rwd1024 {
+            @include f_h3(false);
+          }
+        }
+      }
+      .content {
+        @include f_h3;
+        @include rwd1024 {
+          @include f_h5(false);
+        }
+      }
+      .subContent {
+        margin-top: clamp(16px, 1.666667vw, 32px);
+        @include f_title;
+        @include rwd1024 {
+          @include f_subtitle(false);
+          margin-top: 24px;
+        }
+      }
+    }
+  }
+}

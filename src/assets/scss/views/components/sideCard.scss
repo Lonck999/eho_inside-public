@@ -1,0 +1,85 @@
+.sideCard {
+  position: absolute;
+  max-width: 430px;
+  min-height: clamp(158.93px, 15.5208vw, 298px);
+  width: clamp(229.33px, 22.3958vw, 430px);
+  padding: clamp(25.6px, 2.5vw, 48px);
+  left: clamp(59.73px, 5.83vw, 112px);
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #fff;
+  border-radius: clamp(12.8px, 1.25vw, 24px);
+  color: #263238;
+  box-shadow: $shadow_normal;
+  display: flex;
+  flex-direction: column;
+
+  @include rwd1024 {
+    max-width: 260px;
+    min-width: 187px;
+    width: 260px;
+    padding: 20px 16px;
+    border-radius: 16px;
+    min-height: 187px;
+  }
+
+  .cardTitle {
+    @include f_h2;
+    margin-bottom: clamp(12.8px, 1.25vw, 24px);
+
+    @include rwd1024 {
+      @include f_title(false);
+    }
+
+    .hasLink {
+      @include rwd1024 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      a {
+        @include rwd1024 {
+          display: inline-flex;
+          width: 35px;
+          height: 35px;
+        }
+
+        img {
+          @include rwd1024 {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  .cardContent {
+    @include f_body;
+    margin-bottom: clamp(17.07px, 1.66667vw, 32px);
+
+    @include rwd1024 {
+      @include f_tiny(false);
+      margin-bottom: 10px;
+    }
+
+    ul.checklist {
+      li {
+        position: relative;
+        padding-left: 1.5em;
+
+        &::before {
+          content: "✔";
+          position: absolute;
+          left: 0;
+          width: 1em;
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  .btnBox {
+    margin-top: auto;
+  }
+}

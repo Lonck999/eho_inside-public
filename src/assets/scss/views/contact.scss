@@ -1,0 +1,177 @@
+// .contactPage {
+//   background-image: url('@/assets/images/about/light-blue-background.jpg');
+//   background-size: cover;
+//   background-attachment: fixed;
+//   background-position: center 75%;
+
+//   .page {
+//     background: linear-gradient(
+//       to bottom,
+//       rgba(#C8D9FA, 0.7) 0%,
+//       rgba(#008BE1, 0.56) 29%,
+//       rgba(#0F6DA8, 0.7) 100%
+//     );
+//     width: 100vw;
+//     height: 100vh;
+//     position: relative;
+//     max-width: 1920px;
+//     margin: 0 auto;
+//   }
+//   .videoBg {
+//     position: fixed;
+//     width: 100%;
+//     height: 100vh;
+//     video {
+//       object-fit: cover;
+//       width: 100%;
+//       height: 100%;
+//     }
+//   }
+// }
+
+.contactPage {
+  position: relative;
+  max-width: 1920px;
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 196px clamp(60px, 5.83vw, 112px) 72px;
+
+  @include rwd1024 {
+    padding: 112px 16px 84px;
+  }
+
+  .background_model {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(#c8d9fa, 0.5) 0%,
+        rgba(#0075be, 0.25) 29%,
+        rgba(#0075be, 0.5) 100%
+      ),
+      url('@/assets/images/about/light-blue-background.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center 75%;
+  }
+
+  .videoBg {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(#c8d9fa, 0.5) 0%,
+        rgba(#0075be, 0.25) 29%,
+        rgba(#0075be, 0.5) 100%
+      ),
+      url('@/assets/images/about/light-blue-background.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center 75%;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    video {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .container {
+    background: $linear_blue;
+    border-radius: 16px;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+
+    @include rwd1024 {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .textArea {
+      width: 50%;
+      padding: 80px 88px 130px;
+
+      @include rwd1024 {
+        width: 100%;
+        padding: 16px 24px 50px;
+      }
+      .titleBox {
+        margin-bottom: clamp(21.33px, 2.08vw, 40px);
+
+        @include rwd1024 {
+          margin-bottom: 32px;
+        }
+        .title {
+          font-size: clamp(42.67px, 4.17vw, 80px);
+          font-weight: 700;
+          line-height: 1;
+          margin-bottom: 4px;
+
+          @include rwd1024 {
+            @include f_h1(false);
+            margin-bottom: 0;
+          }
+
+        }
+        .subTitle {
+          @include f_h3;
+
+          @include rwd1024 {
+            @include f_h5(false);
+          }
+        }
+      }
+
+      .contactInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 32px 0;
+
+        @include rwd1024 {
+          gap: 16px 0;
+        }
+
+        .info {
+          display: flex;
+          align-items: center;
+          background-color: $white;
+          padding: 16px 20px;
+          border-radius: 8px;
+          cursor: pointer;
+
+          @include rwd1024 {
+            padding: 16px;
+          }
+
+          >img {
+            width: 24px;
+            aspect-ratio: 1;
+            margin-right: 8px;
+          }
+          >p {
+            @include f_title(false);
+            color: $natural_900;
+          }
+        }
+      }
+    }
+
+    .map {
+      width: 50%;
+
+      @include rwd1024 {
+        width: 100%;
+        aspect-ratio: 2 / 1;
+      }
+      @include rwd767 {
+        aspect-ratio: 3 / 2;
+      }
+      @include rwd576 {
+        aspect-ratio: 1 / 1;
+      }
+    }
+  }
+}

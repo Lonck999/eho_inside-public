@@ -1,0 +1,91 @@
+.container {
+  position: relative;
+
+  max-width: 1920px;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity ease 0.5s;
+
+  // 讓輪播容器垂直居中
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include rwd1024 {
+    background-image: url("@/assets/images/index/bg_03.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center 75%;
+    opacity: 1;
+  }
+
+  //讓圖片水平居中，否則會偏左
+  .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      // 圖片自適應，但容器會變矮，要再去.container做垂直居中
+      width: 41.666667vw;
+      object-fit: cover;
+      object-position: center;
+
+      @include rwd1024 {
+        width: 100%;
+      }
+    }
+  }
+}
+
+//animation: cardFly 0.6s ease-in-out forwards;
+
+@keyframes cardFly {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(0, -25%);
+  }
+  66% {
+    transform: translate(0, -25%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes cardFly2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(0, -10%);
+  }
+  66% {
+    transform: translate(0, -10%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes carousel {
+  0% {
+    opacity: 0;
+  }
+  16.667% {
+    opacity: 1;
+  }
+  33.333% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

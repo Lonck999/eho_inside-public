@@ -1,0 +1,498 @@
+.showcasePage {
+  position: relative;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(#c8d9fa, 0.5) 0%,
+      rgba(#0075be, 0.25) 29%,
+      rgba(#0075be, 0.5) 100%
+    ),
+    url("@/assets/images/showcase/showcase_bg.png");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+
+  .bgVideo {
+    opacity: 0.5;
+
+    position: fixed;
+
+    top: -4.5vw;
+    left: 10vw;
+    width: 100vw;
+
+    @include rwd1024 {
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      img {
+        object-fit: contain;
+      }
+    }
+
+    video{
+      @include rwd1024{
+        display: none;
+      }
+    }
+
+    img{
+      display: none;
+
+      @include rwd1024{
+        display: block;
+      }
+    }
+  }
+
+  .page {
+    width: 100vw;
+    position: relative;
+    max-width: 1920px;
+    margin: 0 auto;
+
+    &.areaA {
+      height: 100vh;
+      max-height: 1080px;
+      .titleBox {
+        position: absolute;
+        white-space: nowrap;
+        top: clamp(211.73px, 20.677083vw, 397px);
+        left: clamp(94.93px, 9.270833vw, 178px);
+        display: flex;
+        flex-direction: column;
+
+        @include rwd1024 {
+          top: 55%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          align-items: center;
+        }
+
+        .title {
+          font-size: $f_clamp_100;
+          font-weight: 700;
+          line-height: 1;
+          margin-bottom: clamp(7.47px, 0.73vw, 14px);
+        }
+
+        .subtitle {
+          @include f_h1;
+        }
+
+        .img_box {
+          margin-top: clamp(40px, 3.90625vw, 75px);
+          margin-left: clamp(3.2px, 0.3125vw, 6px);
+          width: clamp(34px, 3.541667vw, 68px);
+          cursor: pointer;
+
+          @include rwd1024 {
+            width: 35px;
+            margin-top: 38px;
+            margin-left: 0;
+          }
+
+          img {
+            width: 100%;
+            animation: float 2s ease-in-out infinite;
+          }
+        }
+      }
+    }
+    &.areaB {
+      padding-top: clamp(126.4px, 12.3438vw, 237px);
+      padding-left: clamp(182.4px, 17.8125vw, 342px);
+      padding-bottom: clamp(76.27px, 7.447917vw, 143px);
+
+      @include rwd1024 {
+        padding: 72px 40px;
+      }
+
+      .contentBox {
+        .titleBox {
+          margin-bottom: clamp(22.93px, 2.24vw, 43px);
+
+          @include rwd1024 {
+            margin-bottom: 23px;
+          }
+        }
+        .content {
+          position: relative;
+          display: flex;
+          align-items: center;
+          .line_animation {
+            position: absolute;
+            left: 0;
+          }
+          ul {
+            margin-left: clamp(18.67px, 1.82292vw, 35px);
+
+						display: flex;
+						flex-direction: column;
+						gap: clamp(11.2px, 1.09vw, 21px) 0;
+            @include rwd1024 {
+              gap: 8px 0;
+            }
+						li {
+							@include f_h4;
+              @include rwd1024 {
+                @include f_title(false);
+              }
+						}
+					}
+				}
+			}
+		}
+
+    &.areaC {
+      padding-top: clamp(137.07px, 13.39vw, 257px);
+      padding-left: clamp(165.87px, 16.2vw, 311px);
+      padding-bottom: clamp(149.33px, 14.58vw, 280px);
+      display: flex;
+      background-image: linear-gradient(
+        to bottom,
+        rgba(#01579b, 0.7) 0%,
+        rgba(#0378d5, 0.7) 47%,
+        rgba(#0490ff, 0.7) 100%
+      );
+      border-radius: clamp(16px, 1.56vw, 30px);
+      position: relative;
+
+      @include rwd1024 {
+        padding: 48px 40px 66px;
+        overflow: hidden;
+      }
+
+      .contentBox {
+        display: flex;
+        flex-direction: column;
+        width: clamp(339.2px, 33.125vw, 636px);
+
+        @include rwd1024 {
+          width: 100%;
+        }
+
+        .titleBox {
+          margin-bottom: auto;
+          margin-bottom: clamp(25.6px, 2.5vw, 48px);
+          
+          @include rwd1024 {
+            margin-bottom: 20px;
+          }
+        }
+        .videoBox {
+          width: clamp(533.33px, 52.08vw, 1000px);
+          position: absolute;
+          top: 50%;
+          right: clamp(113.6px, 11.09vw, 213px);
+          transform: translateY(-50%);
+
+          @include rwd1024 {
+            transform: translateY(0);
+            align-self: center;
+            position: static;
+            overflow: hidden;
+          }
+  
+          video {
+            width: 100%;
+            @include rwd1024 {
+              transform: scale(1.3);
+            }
+          }
+        }
+        .wrap {
+          margin-bottom: clamp(25.6px, 2.5vw, 48px);
+
+          @include rwd1024 {
+            // margin-top: 24px;
+            margin-bottom: 32px;
+          }
+
+          .content br {
+            @include rwd1024 {
+              display: none;
+            }
+          }
+
+          .subContent {
+            margin-top: clamp(12.8px, 1.25vw, 24px);
+            line-height: 1.6;
+
+            @include rwd1024 {
+              margin-top: 24px;
+            }
+          }
+        }
+        .btnBox {
+          .btn {
+            min-width: clamp(161.06px, 15.73vw, 302px);
+            @include rwd1024 {
+              width: 100%;
+              height: 60px;
+              padding: 18px 0;
+              @include f_subtitle(false);
+
+              &:before {
+                width: 20px;
+                height: 20px;
+              }
+            }
+          }
+        }
+      }
+    }
+    &.areaD {
+      padding-top: clamp(69.33px, 6.77vw, 130px);
+      padding-left: clamp(59.73px, 5.83vw, 112px);
+      padding-right: clamp(76.8px, 7.5vw, 144px);
+      padding-bottom: clamp(21.33px, 2.08vw, 40px);
+      display: flex;
+      justify-content: space-between;
+
+      @include rwd1024 {
+        padding: 64px 16px 106px;
+        flex-direction: column;
+      }
+
+			.contentBox {
+        max-width: clamp(397.33px, 38.8vw, 745px);
+				height: fit-content;
+				padding: clamp(26.67px, 2.60vw, 50px) clamp(32px, 3.13vw, 60px);
+				border-radius: clamp(8.53px, 0.83vw, 16px);
+				background-image:
+					linear-gradient(
+						to bottom,
+						rgba(#01579B, 0.7) 0%,
+						rgba(#0378D5, 0.7) 47%,
+						rgba(#0490FF, 0.7) 100%
+					);
+
+          @include rwd1024 {
+            padding: 40px 24px;
+          }
+
+				.titleBox {
+					margin-bottom: clamp(12.8px, 1.25vw, 24px);
+				}
+				.content {
+					font-size: $f_clamp_24;
+					line-height: 2;
+
+          @include rwd1024 {
+            @include f_title(false);
+          }
+				}
+				ul {
+					margin-bottom: clamp(12.8px, 1.25vw, 24px);
+
+          @include rwd1024 {
+            margin-bottom: 20px;
+          }
+
+          li {
+            list-style-type: decimal;
+            margin-left: 1.3em;
+            padding-left: 0.3em;
+          }
+        }
+        .btnBox {
+          .btn {
+            min-width: clamp(161.06px, 15.73vw, 302px);
+            @include rwd1024 {
+              width: 100%;
+              height: 60px;
+              padding: 18px 0;
+              @include f_subtitle(false);
+
+              &:before {
+                width: 20px;
+                height: 20px;
+              }
+            }
+          }
+        }
+      }
+
+      .switchArea {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(25.6px, 2.5vw, 48px) 0;
+        padding-top: clamp(96px, 9.38vw, 180px);
+        // position: absolute;
+        // top: clamp(165.33px, 16.15vw, 310px);
+        // right: clamp(76.8px, 7.5vw, 144px);
+        @include rwd1024 {
+          padding-top: 24px;
+        }
+
+        .switchBox {
+          min-height: clamp(138.67px, 13.54vw, 260px);
+          width: clamp(229.33333px, 22.4vw, 430px);
+          position: relative;
+          border-radius: clamp(8.53px, 0.83vw, 16px);
+          line-height: 2;
+          height: clamp(176px, 17.19vw, 330px);
+          align-self: flex-end;
+          overflow: hidden;
+
+          @include rwd1024 {
+            width: 100%;
+            // height: 220px;
+            height: 243px;
+            align-self: auto;
+          }
+
+          &.biggerSize {
+            height: clamp(200px, 19.53vw, 375px);
+            @include rwd1024 {
+              height: 243px;
+            }
+          }
+
+          &.focus {
+            .answer {
+              height: 100%;
+            }
+          }
+
+          .switch_btn {
+            position: absolute;
+            right: clamp(21.33px, 2.08vw, 40px);
+            bottom: clamp(21.33px, 2.08vw, 40px);
+            padding: clamp(8.53px, 0.83vw, 16px);
+            width: clamp(32px, 3.13vw, 60px);
+            height: clamp(32px, 3.13vw, 60px);
+            border-radius: 50%;
+            background-color: #03a9f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+
+            @include rwd1024 {
+              width: 45px;
+              height: 45px;
+              right: 24px;
+              bottom: 24px;
+              padding: 12px;
+            }
+
+            img {
+              width: 100%;
+              height: 100%;
+              filter: brightness(0) invert(1);
+              transform: rotate(225deg);
+              transition: transform 0.3s ease-in-out;
+            }
+
+            &.focus {
+              background-color: #fff;
+              img {
+                transform: rotate(0deg);
+                filter: none;
+              }
+            }
+          }
+          .question {
+            width: 100%;
+            height: 100%;
+            padding: clamp(25.6px, 2.5vw, 48px) clamp(25.6px, 2.5vw, 48px)
+              clamp(66.13px, 6.46vw, 124px);
+            font-size: $f_clamp_20;
+            font-weight: 600;
+            line-height: 2;
+            background-color: #fff;
+
+            @include rwd1024 {
+              padding: 24px 24px 93px;
+              @include f_title(false);
+            }
+
+            p {
+              &:nth-of-type(1) {
+                color: #03a9f4;
+                margin-bottom: 8px;
+              }
+              &:nth-of-type(2) {
+                color: #263238;
+              }
+            }
+          }
+          .answer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            font-size: $f_clamp_20;
+            font-weight: 600;
+            line-height: 2;
+            transition: height 0.3s ease;
+            background-color: #03a9f4;
+
+            @include rwd1024 {
+              @include f_title(false);
+            }
+
+            ul {
+              padding: clamp(16px, 1.56vw, 30px) clamp(16px, 1.56vw, 40px) clamp(26.67px, 2.6vw, 50px);
+
+              @include rwd1024 {
+                padding: 24px;
+              }
+
+              li {
+                list-style-type: disc;
+                margin-left: 1.3em;
+                padding-left: 0.3em;
+
+                &:not(:last-of-type) {
+                  margin-bottom: 4px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 共用
+.contentBox {
+  .titleBox {
+    display: flex;
+    align-items: center;
+
+    .symbol_sq_loading {
+      margin-right: clamp(10px, 1.04vw, 20px);
+      --size-square: clamp(7.5px, 0.78vw, 15px);
+
+      @include rwd1024 {
+        margin-right: 8px;
+      }
+    }
+
+    .title {
+      @include f_h1;
+
+      @include rwd1024 {
+        @include f_h3(false);
+      }
+    }
+  }
+  .content {
+    @include f_h3;
+    @include rwd1024 {
+      @include f_h5(false);
+    }
+  }
+  .subContent {
+    margin-top: clamp(16px, 1.67vw, 32px);
+    @include f_title;
+    @include rwd1024 {
+      @include f_subtitle(false);
+      margin-top: 24px;
+    }
+  }
+}

@@ -1,0 +1,889 @@
+// @import "./_preset.scss";
+
+html {
+  position: relative;
+}
+
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  max-width: 1920px;
+  margin: 0 auto;
+  background: #fff;
+  min-width: 100vw;
+  min-height: 100vh;
+  color: #fff;
+  line-height: 1.45;
+  overflow-x: hidden;
+
+  @include rwd1024 {
+    font-size: 1rem;
+    background: #000;
+  }
+
+  &.inIndexPage {
+    overflow: hidden !important;
+  }
+}
+
+video {
+  @include rwd1024 {
+    video {
+      pointer-events: none !important;
+
+      &::-webkit-media-controls-fullscreen-button {
+        display: none !important;
+      }
+    }
+  }
+}
+
+.modelBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+  @include rwd1024 {
+    position: fixed;
+    width: 100vw;
+    height: auto;
+    z-index: 3;
+  }
+}
+
+.modelBgBox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: auto;
+  object-fit: cover;
+  z-index: 3;
+
+  @include rwd1024 {
+    display: block;
+  }
+
+  .bg {
+    width: 100%;
+  }
+
+  .tag {
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(50%);
+    opacity: 0;
+
+    &:nth-of-type(1) {
+      top: 79.33vw;
+      right: 0;
+    }
+
+    &:nth-of-type(2) {
+      top: 63.6vw;
+      right: 21.6vw;
+    }
+
+    &:nth-of-type(3) {
+      top: 81.73vw;
+      right: 34.13vw;
+    }
+
+    &:nth-of-type(4) {
+      top: 95.06vw;
+      right: 15.2vw;
+    }
+
+    &:nth-of-type(5) {
+      top: 83.06vw;
+      left: 30.4vw;
+    }
+
+    &:nth-of-type(6) {
+      top: 41.46vw;
+      left: 10.93vw;
+    }
+
+    &.focus {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    p {
+      @include f_h5(false);
+      color: $primary_500;
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    img {
+      width: 47px;
+      aspect-ratio: 47/59;
+    }
+  }
+}
+
+// got top 箭頭
+.pageArrow {
+  position: fixed;
+  bottom: 3.75vw;
+  right: 3.75vw;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+  transform: rotate(180deg);
+  cursor: pointer;
+
+  &.none {
+    pointer-events: none;
+  }
+
+  .lottie-animation-container svg path {
+    stroke-width: 10;
+  }
+}
+
+.background_model {
+  opacity: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.btnBox {
+  display: flex;
+  gap: clamp(12.8px, 1.25vw, 24px);
+  // #通用按鈕 對照guideline的Primary
+  .btn {
+    @include f_title;
+    @include flex_center;
+    background-color: $primary_300;
+    color: $white;
+    height: clamp(25.6px, 2.5vw, 48px);
+    gap: 0 clamp(4.27px, 0.41667vw, 8px);
+    border-radius: clamp(4.27px, 0.41667vw, 8px);
+    padding: 0 clamp(13.87px, 1.35417vw, 26px);
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    transition: 0.5s ease-in-out;
+    position: relative;
+    flex: 1;
+    white-space: nowrap;
+
+    @include rwd1024 {
+      font-size: 14px;
+      height: 38px;
+      gap: 0 8px;
+      border-radius: 8px;
+      padding: 0 8px;
+    }
+
+    img {
+      width: clamp(12.8px, 1.25vw, 24px);
+      transition: 0.5s ease-in-out;
+
+      @include rwd1024 {
+        width: 24px;
+      }
+    }
+
+    &.line {
+      border: 1px solid $primary_300;
+      background-color: $white;
+      color: $primary_300;
+
+      &:hover {
+        border: 1px solid $primary_500;
+        background-color: $primary_50;
+        color: $primary_500;
+      }
+    }
+
+    // 對照guideline的Biggest-Primary
+    &.medium {
+      background-color: $primary_300;
+      min-width: clamp(80px, 7.8125vw, 150px);
+      padding: 0 clamp(14.4px, 1.40625vw, 27px);
+      max-height: 65px;
+    }
+
+    // 對照guideline的Btn_White(高度80px)
+    &.large {
+      @include f_h5;
+      background-color: unset;
+      color: $primary_800;
+      height: clamp(42.67px, 4.16667vw, 80px);
+      // padding: 0 clamp(29.87px, 2.91667vw, 56px);
+      border: 3px solid $white;
+      overflow: hidden;
+      z-index: 0;
+
+      @include rwd1024 {
+        @include f_subtitle(false);
+        height: 80px;
+        // padding: 0 56px;
+        padding: 0 20px;
+      }
+
+      &::after {
+        content: "";
+        background-color: $white;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        transition: 0.5s ease-in-out;
+        border: 3px solid $white;
+        transform: translateX(0);
+        z-index: -1;
+      }
+
+      &::before {
+        background-color: $white;
+        width: clamp(12.8px, 1.25vw, 24px);
+        height: clamp(12.8px, 1.25vw, 24px);
+        transition: 0.5s ease-in-out;
+
+        @include rwd1024 {
+          width: 24px;
+          height: 24px;
+        }
+      }
+
+      // 對照guideline的Btn_White(高度60px)
+      &.size2 {
+        @include f_title;
+        height: clamp(32px, 3.125vw, 60px);
+        padding: 0 clamp(34.13px, 3.33333vw, 64px);
+      }
+
+      &:hover {
+        background-color: unset;
+        color: $white;
+        // img {
+        //   filter: brightness(0) invert(1);
+        // }
+
+        &::after {
+          transform: translateX(100%);
+        }
+      }
+
+      // icon
+      &.ic_book {
+        &::before {
+          content: "";
+          background: url("@/assets/images/icon/ic_book_lb.svg") no-repeat
+            center center / contain;
+        }
+        &:hover {
+          &::before {
+            background: url("@/assets/images/icon/ic_book_w.svg") no-repeat
+              center center / contain;
+          }
+        }
+      }
+      &.ic_open {
+        &::before {
+          content: "";
+          background: url("@/assets/images/icon/ic_open_lb.svg") no-repeat
+            center center / contain;
+        }
+        &:hover {
+          &::before {
+            background: url("@/assets/images/icon/ic_open_w.svg") no-repeat
+              center center / contain;
+          }
+        }
+      }
+      &.people_edit {
+        &::before {
+          content: "";
+          background: url("@/assets/images/icon/people_edit_lb.svg") no-repeat
+            center center / contain;
+        }
+        &:hover {
+          &::before {
+            background: url("@/assets/images/icon/people_edit_w.svg") no-repeat
+              center center / contain;
+          }
+        }
+      }
+
+      // icon在文字後面
+      &.icon-after {
+        &::before {
+          order: 1;
+        }
+      }
+    }
+
+    // 對照guideline的Circle chart
+    &.round {
+      @include f_title;
+      background-color: $white;
+      color: $primary_500;
+      min-width: clamp(74.67px, 7.29167vw, 140px);
+      height: clamp(30.93px, 3.02083vw, 58px);
+      padding: 0 clamp(8.53px, 0.83333vw, 16px);
+      border-radius: 100px;
+      box-shadow: $shadow_normal;
+
+      @include rwd1024 {
+        box-shadow: none;
+      }
+      &::before {
+        content: "";
+        background: url("@/assets/images/icon/cancel_lb.svg") no-repeat center
+          center / contain;
+        width: clamp(12.8px, 1.25vw, 24px);
+        height: clamp(12.8px, 1.25vw, 24px);
+        transition: 0.5s ease-in-out;
+      }
+      &:hover {
+        background-color: $primary_500;
+        color: $white;
+
+        @include rwd1024 {
+          background-color: $white;
+          color: $primary_500;
+        }
+
+        &::before {
+          background: url("@/assets/images/icon/cancel_w.svg") no-repeat center
+            center / contain;
+        }
+      }
+      &.disabled {
+        color: $white;
+      }
+      &.backBtn {
+        line-height: 1;
+        
+        &.hide {
+          @include rwd1024 {
+            display: none;
+          }
+        }
+
+        @include rwd1024 {
+          font-size: 0;
+          width: 50px;
+          min-width: auto;
+          height: 50px;
+          border-radius: 50%;
+          padding: 0;
+          inset: 24px auto auto 24px;
+          transform: translate(0);
+          pointer-events: all;
+          z-index: 99;
+
+          &::before {
+            background: url("@/assets/images/icon/ic_back.svg") no-repeat center
+              center / contain;
+            width: 30px;
+            height: 30px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+          }
+        }
+      }
+    }
+
+    // 對照guideline的secondary
+    &.secondary {
+      background: unset;
+      border: 1px solid $primary_300;
+      color: $primary_500;
+
+      &:hover {
+        background: $primary_50;
+        border: 1px solid $primary_500;
+        color: $primary_300;
+      }
+
+      &.biggest {
+        @include f_h5;
+        min-width: clamp(170.66px, 16.66666vw, 320px);
+        padding: 0 clamp(14.4px, 1.40625vw, 27px);
+        max-height: clamp(34.66px, 3.38541vw, 65px);
+        height: clamp(34.66px, 3.38541vw, 65px);
+        border: 2px solid $primary_300;
+
+        @include rwd1024 {
+          @include f_h5(false);
+          min-width: auto; // 目前尚無手機版設計 先以影音專區為基準
+          padding: 0 8px;
+          max-height: 65px;
+          height: 65px;
+        }
+
+        &:hover {
+          border: 2px solid $primary_500;
+        }
+      }
+    }
+
+    &.full {
+      width: 100%;
+    }
+
+    &.disabled {
+      background-color: $natural_200 !important;
+      pointer-events: none;
+    }
+
+    &:hover {
+      background-color: $primary_500;
+    }
+
+    &.fn {
+      flex: none;
+    }
+  }
+}
+
+.opa0 {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.stopEvent {
+  pointer-events: none !important;
+
+  *,
+  &::before,
+  &::after {
+    pointer-events: none !important;
+  }
+}
+
+.stopScroll {
+  overflow: hidden !important;
+}
+
+.mask {
+  &.focus {
+    background: $linear_blue;
+    backdrop-filter: blur(5px);
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+  }
+
+  &.grand {
+    z-index: 99;
+  }
+}
+
+.close {
+  display: inline-flex;
+  position: absolute;
+  top: clamp(12.8px, 12.5vw, 24px);
+  right: clamp(12.8px, 12.5vw, 24px);
+  width: clamp(12.8px, 1.25vw, 24px);
+  height: clamp(12.8px, 1.25vw, 24px);
+
+  @include rwd1024 {
+    top: 14px;
+    right: 14px;
+    width: 18px;
+    height: 18px;
+  }
+
+  img {
+    width: 100%;
+  }
+}
+
+form {
+  .textBox {
+    display: block;
+    position: relative;
+
+    &:not(:first-of-type) {
+      margin-top: clamp(12.8px, 1.25vw, 24px);
+
+      @include rwd1024 {
+        margin-top: 16px;
+      }
+    }
+
+    &.errorType {
+      .textMain {
+        border-color: #ff0000;
+      }
+
+      .remind {
+        display: block;
+      }
+    }
+
+    .labelTitle {
+      @include f_title;
+      color: $natural_900;
+      margin-bottom: clamp(2.13px, 0.2083vw, 4px);
+
+      @include rwd1024 {
+        @include f_title(false);
+        margin-bottom: 4px;
+      }
+
+      &.required {
+        &::before {
+          content: "*";
+          @include f_title;
+          color: #ff0000;
+
+          @include rwd1024 {
+            @include f_title(false);
+          }
+        }
+      }
+    }
+
+    .textMain {
+      display: flex;
+      align-items: center;
+      padding: clamp(6.4px, 0.625vw, 12px) clamp(4.26px, 0.41666vw, 8px);
+      border-bottom: 1px solid $natural_200;
+
+      @include rwd1024 {
+        padding: 12px 8px;
+      }
+
+      &:has(input:focus) {
+        border-bottom: 1px solid $primary_500;
+      }
+
+      img {
+        width: clamp(12.8px, 1.25vw, 24px);
+        margin-right: clamp(5.33px, 0.52083vw, 10px);
+
+        @include rwd1024 {
+          width: 24px;
+          margin-right: 10px;
+        }
+      }
+
+      input {
+        @include f_body;
+        color: $natural_900;
+        border: none;
+        width: 100%;
+
+        @include rwd1024 {
+          @include f_body(false);
+        }
+
+        &::placeholder {
+          color: $natural_300;
+        }
+
+        &:focus {
+          outline: none;
+        }
+
+        &[type="number"] {
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+          }
+        }
+      }
+    }
+
+    .remind {
+      @include f_tiny;
+      color: $alert;
+      display: none;
+      margin-top: clamp(2.13px, 0.2083vw, 4px);
+
+      @include rwd1024 {
+        @include f_tiny(false);
+        margin-top: 4px;
+      }
+    }
+  }
+}
+
+.termBox {
+  padding: clamp(8.53px, 0.83333vw, 16px) clamp(4.26px, 0.41666vw, 8px)
+    clamp(8.53px, 0.83333vw, 16px) clamp(8.53px, 0.83333vw, 16px);
+  margin-top: clamp(17.06px, 1.66666vw, 32px);
+  background: $white;
+  border: 1px solid $natural_300;
+
+  @include rwd1024 {
+    padding: 16px 8px 16px 16px;
+    margin-top: 32px;
+  }
+
+  .termContent {
+    @include f_tiny;
+    color: #000;
+    max-height: clamp(53.33px, 5.20833vw, 100px);
+    padding-right: clamp(1.06px, 0.10416vw, 2px);
+    overflow-y: auto;
+
+    @include rwd1024 {
+      @include f_tiny(false);
+      max-height: 100px;
+      padding-right: 6px;
+    }
+
+    &::-webkit-scrollbar {
+      width: 2px;
+      border-radius: 100px;
+      background: $natural_100;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      width: 2px;
+      border-radius: 100px;
+      background: $natural_300;
+    }
+  }
+}
+
+.checkBox {
+  @include f_tiny;
+  color: #000;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  transition: opacity 0.5s ease-in-out;
+
+  @include rwd1024 {
+    @include f_body2(false);
+  }
+
+  &.disabled {
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  input {
+    display: none;
+
+    &:checked ~ b {
+      border: 1px solid $primary_500;
+      background: $primary_500 url("@/assets/images/icon/check.svg") no-repeat;
+      background-size: 100%;
+      background-position: center;
+    }
+  }
+
+  b {
+    display: block;
+    width: clamp(6.4px, 0.625vw, 12px);
+    height: clamp(6.4px, 0.625vw, 12px);
+    border: 1px solid $natural_900;
+    margin-right: clamp(4.26px, 0.41666vw, 8px);
+
+    @include rwd1024 {
+      width: 14px;
+      height: 14px;
+      margin-right: 8px;
+    }
+  }
+}
+
+.dealerLinkBox {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.dealerLink {
+  position: absolute;
+  pointer-events: all;
+  animation: floatAnimation infinite 1s ease-in-out alternate-reverse;
+
+  @include rwd1024 {
+    animation: floatAnimation2 infinite 1s ease-in-out alternate-reverse;
+  }
+
+  &.contact {
+    // top: clamp(229.33px, 22.39583vw, 430px);
+    // left: clamp(250.66px, 24.47916vw, 470px);
+
+    @include rwd1024 {
+      top: 84vw;
+      left: 9vw;
+    }
+  }
+
+  &.recruit {
+    // top: clamp(176px, 17.1875vw, 330px);
+    // left: clamp(373.33px, 36.45833vw, 700px);
+
+    @include rwd1024 {
+      top: 62vw;
+      left: 36vw;
+    }
+  }
+
+  &.global {
+    // top: clamp(176px, 17.1875vw, 330px);
+    // left: clamp(709.33px, 69.27083vw, 1330px);
+
+    @include rwd1024 {
+      top: 70vw;
+      left: 72vw;
+    }
+  }
+
+  &.biggerSize {
+    p {
+      // top: clamp(14.93px, 2vw, 100px);
+      top: clamp(21.33px, 2.08vw, 40px);
+    }
+    img {
+      // width: clamp(64px, 8vw, 150px);
+      width: clamp(80px, 7.81vw, 150px);
+    }
+  }
+
+  p {
+    position: absolute;
+    top: clamp(14.93px, 1.45833vw, 28px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: $primary_800;
+    font-size: $f_clamp_20;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+
+    @include rwd1024 {
+      font-size: 12px;
+      top: 20px;
+      line-height: 1.41;
+    }
+  }
+
+  img {
+    width: clamp(64px, 6.25vw, 120px);
+    aspect-ratio: 120/148;
+
+    @include rwd1024 {
+      width: 72px;
+      min-width: 72px;
+      aspect-ratio: 72/88.8;
+    }
+  }
+}
+
+// icon
+// 標題前的動態icon
+.symbol_sq_loading {
+  --color1: #0277bd;
+  --color2: #e1f5fe;
+  --size-square: 15px;
+  position: relative;
+  padding-right: calc(var(--size-square) * 0.75);
+  padding-left: calc(var(--size-square) * 0.75);
+
+  &::before,
+  &::after {
+    content: "";
+    width: var(--size-square);
+    height: var(--size-square);
+
+    box-sizing: border-box;
+    position: absolute;
+  }
+
+  &::before {
+    top: calc(50% - var(--size-square));
+    left: calc(50% - var(--size-square));
+    animation: ani1 2.4s cubic-bezier(0, 0, 0.24, 1.21) infinite;
+    background-color: var(--color2);
+  }
+
+  &::after {
+    top: 50%;
+    left: 50%;
+    animation: ani2 2.4s cubic-bezier(0, 0, 0.24, 1.21) infinite;
+    background-color: var(--color1);
+  }
+
+  @keyframes ani1 {
+    0%,
+    100% {
+      transform: translate(25%, 25%);
+    }
+
+    25% {
+      transform: translate(75%, 25%);
+    }
+
+    50% {
+      transform: translate(75%, 75%);
+    }
+
+    75% {
+      transform: translate(25%, 75%);
+    }
+  }
+  @keyframes ani2 {
+    0%,
+    100% {
+      transform: translate(-25%, -25%);
+    }
+
+    25% {
+      transform: translate(-75%, -25%);
+    }
+
+    50% {
+      transform: translate(-75%, -75%);
+    }
+
+    75% {
+      transform: translate(-25%, -75%);
+    }
+  }
+}
+
+// keyframes
+// 漂浮
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+// 標籤漂浮
+@keyframes floatAnimation {
+  from {
+    top: 0.75%;
+  }
+  to {
+    top: 0%;
+  }
+}
+
+@keyframes floatAnimation2 {
+  to {
+    transform: translateY(5%);
+  }
+}

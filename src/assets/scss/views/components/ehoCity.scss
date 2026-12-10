@@ -1,0 +1,176 @@
+.city {
+  pointer-events: all;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  cursor: pointer;
+
+  &.opa0 {
+    * {
+      pointer-events: none !important;
+    }
+  }
+
+  * {
+    user-select: none;
+  }
+}
+
+@keyframes jump {
+  0% {
+    transform: translate(-50%, 50%);
+  }
+  50% {
+    transform: translate(-50%, 0%);
+  }
+  100% {
+    transform: translate(-50%, 50%);
+  }
+}
+
+@keyframes expand {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.tagBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+
+  &.focus,
+  &:hover {
+    .normalBox {
+      display: none;
+    }
+
+    .focusBox {
+      display: flex;
+
+      span {
+        .imgBox {
+          .t {
+            animation: jump 0.3s ease-out forwards;
+          }
+        }
+      }
+
+      b {
+        animation: expand 0.15s ease-out forwards 0.3s;
+      }
+    }
+  }
+
+  .normalBox {
+    p {
+      @include f_h5;
+      position: absolute;
+      top: clamp(3.73px, 0.3645vw, 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      color: $primary_500;
+      text-align: center;
+
+      @include rwd1024 {
+      }
+    }
+
+    img {
+      width: clamp(25.06px, 2.4479vw, 47px);
+      aspect-ratio: 47/60;
+
+      @include rwd1024 {
+      }
+    }
+  }
+
+  .focusBox {
+    display: none;
+    flex-direction: column;
+    gap: clamp(13.33px, 1.302vw, 25px) 0;
+    align-items: center;
+    margin-bottom: clamp(26.66px, 2.6041vw, 50px);
+
+    span {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0 clamp(2.13px, 0.2083vw, 4px);
+      background: $white;
+      box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25),
+        inset -5px 3px 5px rgba(184, 226, 249, 0.3), inset 2px -3px 2px #b8e2f9;
+      border-radius: clamp(53.33px, 5.2083vw, 100px);
+      height: clamp(22.93px, 2.2395vw, 43px);
+      padding: clamp(3.73px, 0.3645vw, 7px) clamp(10.66px, 1.0416vw, 20px)
+        clamp(3.73px, 0.3645vw, 7px) clamp(6.4px, 0.625vw, 12px);
+
+      &::before {
+        content: "";
+        display: block;
+        width: 29px;
+        aspect-ratio: 56/77;
+        background: url("@/assets/images/index/triangle.png") no-repeat;
+        background-size: contain;
+        position: absolute;
+        bottom: clamp(2.66px, 0.2604vw, 5px);
+        left: 50%;
+        transform: translate(-50%, 100%);
+      }
+
+      .imgBox {
+        position: relative;
+        width: clamp(24.53px, 2.3958vw, 46px);
+        aspect-ratio: 1/1;
+
+        img {
+          position: absolute;
+          width: 100%;
+          top: clamp(-12.8px, -1.25vw, -24px);
+          left: 0;
+          // position: relative;
+          // top: clamp(-12.8px, -1.25vw, -24px);
+
+          &.t {
+            width: clamp(6.93px, 0.677vw, 13px);
+            top: -50%;
+            left: 50%;
+            transform: translate(-50%, 50%);
+          }
+        }
+      }
+
+      .text {
+        font-size: $f_clamp_20;
+        color: $primary_500;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+    }
+
+    b {
+      display: block;
+      width: clamp(30.4px, 2.9687vw, 57px);
+      height: clamp(8px, 0.7812vw, 15px);
+      border-radius: 50%;
+      background: $primary_500;
+      border: 1px solid $white;
+      box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3),
+        0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      transform: scaleX(0);
+    }
+  }
+}

@@ -1,0 +1,152 @@
+//color
+$primary_50: #e1f5fe;
+$primary_300: #4fc3f7;
+$primary_500: #03a9f4;
+$primary_800: #0277bd;
+$alert: #ef5350;
+$white: #fff;
+$natural_100: #cfd8dc;
+$natural_200: #b0bec5;
+$natural_300: #90a4ae;
+$natural_400: #78909c;
+$natural_900: #263238;
+
+// clamp
+$f_clamp_100: clamp(54px, 5.208333vw, 100px);
+$f_clamp_80: clamp(42.66px, 4.16666vw, 80px);
+$f_clamp_40: clamp(24px, 2.083333vw, 40px);
+$f_clamp_32: clamp(20px, 1.666667vw, 32px);
+$f_clamp_28: clamp(16px, 1.458333vw, 28px);
+$f_clamp_24: clamp(14px, 1.25vw, 24px);
+$f_clamp_20: clamp(12px, 1.041667vw, 20px);
+$f_clamp_16: clamp(12px, 0.833333vw, 16px);
+$f_clamp_14: clamp(12px, 0.72917vw, 14px);
+
+// linear-gradient
+$linear_blue: linear-gradient(
+  337.98deg,
+  rgba(#01579b, 0.7) 14.62%,
+  rgba(#0378d5, 0.7) 48.07%,
+  rgba(#0490ff, 0.7) 85.38%
+);
+
+$linear_light_blue: linear-gradient(
+  102.27deg,
+  rgba($primary_50, 0.9) 12.2%,
+  rgba(#d8f3ff, 0.95) 35.27%,
+  rgba($primary_50, 0.9) 56.89%,
+  rgba($primary_50, 0.95) 75.58%,
+  rgba($primary_50, 0.9) 94.5%
+);
+
+// box-shadow
+$shadow_normal: 4px 4px 8px 0px rgba(#000, 0.25);
+$shadow_inset: 0px 4px 10px 0px rgba($white, 0.75) inset;
+
+// mixin
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// font typography
+@mixin f_h1($useClamp: true) {
+  font-weight: 700;
+  font-size: if($useClamp, $f_clamp_40, 40px);
+  line-height: 1.45;
+}
+@mixin f_h2($useClamp: true) {
+  font-weight: 700;
+  font-size: if($useClamp, $f_clamp_32, 32px);
+  line-height: 1.45;
+}
+@mixin f_h3($useClamp: true) {
+  font-weight: 700;
+  font-size: if($useClamp, $f_clamp_28, 28px);
+  line-height: 1.45;
+}
+@mixin f_h4($useClamp: true) {
+  font-weight: 700;
+  font-size: if($useClamp, $f_clamp_24, 24px);
+  line-height: 1.6;
+}
+@mixin f_h5($useClamp: true) {
+  font-weight: 700;
+  font-size: if($useClamp, $f_clamp_20, 20px);
+  line-height: 1.6;
+}
+@mixin f_title($useClamp: true) {
+  font-weight: 600;
+  font-size: if($useClamp, $f_clamp_16, 16px);
+  line-height: 1.6;
+}
+@mixin f_body($useClamp: true) {
+  font-weight: 400;
+  font-size: if($useClamp, $f_clamp_16, 16px);
+  line-height: 1.6;
+}
+@mixin f_subtitle($useClamp: true) {
+  font-weight: 600;
+  font-size: if($useClamp, $f_clamp_14, 14px);
+  line-height: 1.6;
+}
+@mixin f_body2($useClamp: true) {
+  font-weight: 400;
+  font-size: if($useClamp, $f_clamp_14, 14px);
+  line-height: 1.6;
+}
+@mixin f_tiny($useClamp: true) {
+  font-weight: 400;
+  font-size: if($useClamp, 12px, 12px);
+  line-height: 1.6;
+}
+
+// RWD
+@mixin maxWidth {
+  @media screen and (min-width: 1920px) {
+    @content;
+  }
+}
+
+@mixin rwd1679 {
+  @media screen and (max-width: 1679px) {
+    @content;
+  }
+}
+
+@mixin rwd1439 {
+  @media screen and (max-width: 1439px) {
+    @content;
+  }
+}
+
+@mixin rwd1279 {
+  @media screen and (max-width: 1279px) {
+    @content;
+  }
+}
+
+@mixin rwd1024 {
+  @media screen and (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin rwd767 {
+  @media screen and (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin rwd576 {
+  @media screen and (max-width: 576px) {
+    @content;
+  }
+}
+
+@mixin flatMax {
+  @media screen and (min-aspect-ratio: 14/6) {
+    @content;
+  }
+}

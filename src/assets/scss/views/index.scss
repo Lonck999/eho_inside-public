@@ -1,0 +1,276 @@
+.indexPage {
+  max-width: 1920px;
+  width: 100vw;
+  height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  overflow-y: hidden;
+
+  div {
+    .bgBox {
+      // background: url('@/assets/images/index/dev_bg.png') no-repeat center center / cover;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      // @for $i from 1 through 6 {
+      //   &.bg_0#{$i} {
+      //     background: url('@/assets/images/index/bg_0#{$i}.jpg') no-repeat center center / cover;
+      //   }
+      // }
+      &.content {
+        background-color: #000 !important;
+        video,
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+
+      &.zoomInPage {
+        background-color: $primary_300;
+        z-index: 2;
+      }
+
+      &.zoomInShowcase {
+        z-index: 2;
+
+        &.focus {
+          .container {
+            opacity: 1;
+            pointer-events: all;
+          }
+        }
+      }
+
+      video,
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    .zoomList {
+      min-width: clamp(178.67px, 17.4479vw, 335px);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: clamp(50.13px, 4.89583vw, 94px);
+      background-color: rgba(#fff, 0.95);
+      border: 5px solid #03a9f4;
+      border-radius: clamp(17.07px, 1.66667vw, 32px);
+      color: #263238;
+      font-size: $f_clamp_20;
+      line-height: 1.6;
+      font-weight: 700;
+      padding: clamp(17.07px, 1.66667vw, 32px) clamp(12.8px, 1.25vw, 24px);
+      z-index: 3;
+
+      .closeBtn {
+        position: absolute;
+        top: 0;
+        right: 0;
+        transform: translate(50%, -50%);
+        width: clamp(29.333px, 2.86458vw, 55px);
+        height: clamp(29.333px, 2.86458vw, 55px);
+        background-color: #03a9f4;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0d8afc 32.14%, #33f0b0 145.63%);
+        @include flex_center;
+        padding: clamp(9.87px, 0.96354vw, 18.5px);
+
+        img {
+          width: 100%;
+        }
+      }
+
+      ul {
+        li {
+          position: relative;
+
+          &::before {
+            content: "";
+            display: block;
+            background-color: #e1f5fe;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            border-radius: 80px;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+          }
+
+          &.focus {
+            &::before {
+              opacity: 1;
+            }
+          }
+          &:hover {
+            &::before {
+              opacity: 1;
+            }
+
+            a {
+              color: $primary_500;
+            }
+          }
+          a {
+            display: block;
+            padding: clamp(5.33px, 0.52083vw, 10px)
+              clamp(10.67px, 1.04167vw, 20px);
+            transition: color 0.3s ease-in-out;
+          }
+        }
+      }
+    }
+
+    .navMap {
+      position: absolute;
+      top: clamp(223px, 23.23%, 23.23%);
+      right: clamp(46.93px, 4.58333vw, 88px);
+      z-index: 10;
+
+      .pulse-button {
+        @include f_h5;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: clamp(77.33px, 7.55208vw, 145px);
+        height: clamp(77.33px, 7.55208vw, 145px);
+        border-radius: 50%;
+        border: 3px solid $white;
+        background: #5a99d4;
+        box-shadow: 0 0 0 0 rgba(#5a99d4, 0.5);
+        -webkit-animation: pulse 1.5s infinite;
+        background: linear-gradient(135deg, #0d8afc 32.14%, #33f0b0 145.63%);
+
+        img {
+          width: clamp(40px, 3.90625vw, 75px);
+          height: clamp(40px, 3.90625vw, 75px);
+        }
+      }
+      .pulse-button:hover {
+        -webkit-animation: none;
+      }
+
+      @-webkit-keyframes pulse {
+        0% {
+          transform: scale(0.9);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 50px rgba(#5a99d4, 0);
+        }
+        100% {
+          transform: scale(0.9);
+          box-shadow: 0 0 0 0 rgba(#5a99d4, 0);
+        }
+      }
+    }
+
+    .sideCardBox {
+      position: fixed;
+      width: 100%;
+      bottom: 32px;
+      overflow-x: auto;
+      display: flex;
+      z-index: 3;
+
+      &.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .sideCard {
+        position: static;
+        transform: translate(0);
+        height: 100%;
+        max-width: none;
+        width: auto;
+      }
+    }
+
+    > .sideCard {
+      z-index: 3;
+      user-select: none;
+
+      @include rwd1024 {
+        width: calc(100% - 48px);
+        max-width: none;
+        min-width: auto;
+        inset: auto auto 32px 24px;
+        transform: translate(0);
+      }
+    }
+
+    .btnBox {
+      .round {
+        position: fixed;
+        bottom: clamp(45.87px, 4.47917vw, 86px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 99;
+
+        @include rwd1024 {
+          inset: 24px auto auto 24px;
+          transform: translate(0);
+        }
+      }
+    }
+  }
+
+  // 首頁臨時公告用
+  .lightBox {
+    .popupBox {
+      max-width: 520px;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      text-align: center;
+      box-shadow: $shadow_inset;
+  
+      .popupTitle {
+        @include f_h3(false);
+        color: $primary_500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid $natural_100;
+  
+        img {
+          width: 32px;
+          height: 32px;
+        }
+      }
+  
+      .popupContent {
+        margin-bottom: 20px;
+        @include f_body(false);
+        color: $natural_900;
+  
+        p.title {
+          margin-bottom: 8px;
+        }
+  
+        a {
+          color: $primary_500;
+        }
+      }
+    }
+  }
+}

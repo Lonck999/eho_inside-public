@@ -1,0 +1,126 @@
+.productPage {
+  background: url("@/assets/images/product/zoomin_product_scene.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center 75%;
+  width: 100vw;
+  height: 100vh;
+  max-width: 1920px;
+  margin: 0 auto;
+  position: relative;
+
+  @include rwd1024 {
+    background: url("@/assets/images/product/zoomin_product_scene_m.png");
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .modelArea {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(498px, 48.64vw, 934px);
+    aspect-ratio: 934/749;
+
+    @include rwd1024 {
+      width: 100%;
+      position: relative;
+      padding: 120px 16px 0;
+      inset: auto;
+      transform: translate(0);
+      aspect-ratio: auto;
+      order: 2;
+    }
+
+    :deep(.model) {
+      position: absolute;
+      top: clamp(21.33px, 2.0833vw, 40px);
+
+      @include rwd1024 {
+        position: static;
+      }
+    }
+
+    .productMain {
+      width: 100%;
+    }
+
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .box {
+      .productName {
+        @include f_h1;
+        position: absolute;
+        top: clamp(96px, 9.375vw, 180px);
+        left: 50%;
+        transform: translateX(-50%);
+
+        @include rwd1024 {
+          @include f_h5(false);
+          top: 32px;
+        }
+      }
+
+      .modelRotate {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        bottom: clamp(10.66px, 1.0416vw, 20px);
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 0 clamp(224px, 21.875vw, 420px);
+
+        @include rwd1024 {
+          gap: 0 230px;
+          bottom: auto;
+          top: 71.794vw;
+          left: 24px;
+          transform: translate(0);
+          justify-content: space-between;
+          width: calc(100vw - 48px);
+        }
+
+        .rotate {
+          &.l {
+            transform: rotateZ(90deg);
+          }
+
+          &.r {
+            transform: rotateY(180deg) rotateZ(90deg);
+
+            @include rwd1024 {
+              transform: rotateY(180deg) rotateZ(90deg) translateY(30px);
+            }
+          }
+        }
+
+        img {
+          @include rwd1024 {
+            width: 30px;
+          }
+        }
+      }
+    }
+  }
+
+  .sideCard {
+    @include rwd1024 {
+      width: calc(100% - 48px);
+      max-width: none;
+      min-width: auto;
+      transform: translate(0);
+      position: static;
+      order: 4;
+      margin: auto 0 32px 24px;
+    }
+  }
+}
